@@ -1,0 +1,200 @@
+<div class="crystal-card-section">
+  <div class="card-grid">
+    {% for block in section.blocks %}
+      {% assign image_url = block.settings.image | image_url: width: 800 %}
+      <div class="card"
+        style="
+          {% if block.settings.image != blank %}
+            background-image: url('{{ image_url }}');
+            background-size: cover;
+            background-position: center;
+          {% else %}
+            background-color: #8e8393;
+          {% endif %}
+        ">
+        <div class="card-overlay">
+          <div class="card-content">
+            <h2 >{{ block.settings.heading }}</h2>
+            <p style="font-size: {{ block.settings.subheading-size }}px; line-height: {{ block.settings.subheading-line-height }}px;">{{ block.settings.subheading }}</p>
+            <a href="{{ block.settings.button_link }}" class="shop-button">
+              {{ block.settings.button_text }}
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+.crystal-card-section {
+  padding: 80px 0 0 0;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  border-radius: 16px;
+  height: 471.88px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  transition: transform 0.3s ease;
+  background-color: #8e8393;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-overlay {
+  background-color: rgba(0, 0, 0, 0.11);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.card-content h2 {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: white;
+  margin-top: 250px;
+
+}
+
+.card-content p {
+  font-size: 14px;
+  margin-bottom: 16px;
+  color: white;
+}
+
+.shop-button {
+  padding: 6px 18px;
+  font-size: 13px;
+  color: black;
+  background-color: white;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: all 0.4s ease;
+}
+
+.shop-button:hover {
+  background-color: #00badb;
+  color: white;
+}
+@media (max-width: 768px) {
+    .crystal-card-section{
+      padding: 20px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Crystal Cards",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background Image (optional"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop Crystals Now"
+        },
+        
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "Mountain Mineral Market"
+        },
+        {
+          "type": "range",
+          "id": "subheading-size",
+          "label": "Subheading Font Size",
+          "default": 16,
+          "step": 1,
+          "min": 0,
+          "max": 100
+         },
+        {
+          "type": "range",
+          "id": "subheading-line-height",
+          "label": "Subheading Line Height",
+          "default": 25,
+          "step": 1,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link",
+          "default": "/collections/all"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Crystal Cards",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "heading": "Shop Crystals Now",
+            "subheading": "Mountain Mineral Market",
+            "button_text": "Shop Now",
+            "button_link": "/collections/crystals"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "heading": "Join Our Livestreams",
+            "subheading": "Stellar Guardians",
+            "button_text": "Shop Now",
+            "button_link": "/pages/livestreams"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "heading": "Wholesale Info",
+            "subheading": "Crystal Wholesale Center",
+            "button_text": "Shop Now",
+            "button_link": "/pages/wholesale"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
